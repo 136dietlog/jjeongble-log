@@ -532,10 +532,12 @@
   function lockNow(){
     buf = ''; paint();
     try { sessionStorage.removeItem(LOCK_KEY); } catch(e){}
+    document.documentElement.classList.remove('unlocked-init');
     app.hidden = true;
     lock.style.transition = '';
     lock.classList.remove('is-hidden');
     lock.removeAttribute('aria-hidden');
+    window.scrollTo(0, 0);
   }
 
   function wrong(){
