@@ -1,5 +1,7 @@
 # 쩡블log
 
+**앱 주소** · https://thdekwjd8662-a11y.github.io/jjeongble-log/
+
 136kg에서 92kg까지, 기록으로 남기는 다이어트 로그.
 휴대폰 홈 화면에 앱처럼 추가해서 쓰는 1페이지 웹앱입니다.
 
