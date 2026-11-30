@@ -591,7 +591,7 @@
 
   // 날짜는 마감일 기준
   var ITEMS = [
-    { date: '2026-12-06', pf: 'note',  title: '카툰명가 부천역점',               meta: '11/30 방문 · 12/01 업로드 · 12/06 마감' },
+    { date: '2026-12-06', pf: 'note',  title: '카툰명가 부천역점',               meta: '11/30 방문 · 12/01 업로드' },
     { date: '2026-12-06', pf: 'revu',  title: '닥터미니쉬 불소스틱가글',          meta: '사진 15장+ · 동영상 · 1,000자+' },
     { date: '2026-12-07', pf: 'revu',  title: '리프아르 매직 버블 클렌징 파우더',  meta: '사진 15장+ · 동영상 · 1,000자+' },
     { date: '2026-12-08', pf: 'revu',  title: '잇타민 치과의사가 설계한 건강기능식품', meta: '12/01 오픈' },
@@ -671,7 +671,7 @@
         btn.appendChild(box);
         btn.setAttribute('aria-label', md(key) + ' 마감 ' + evs.length + '건');
       }
-      if (key === todayKey) btn.classList.add('today');
+      if (key === todayKey && inMonth) btn.classList.add('today');
       if (!inMonth) btn.disabled = true;
 
       grid.appendChild(btn);
