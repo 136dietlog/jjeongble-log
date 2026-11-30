@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>쩡블log</title>
+<meta name="description" content="쩡블log — 136kg에서 92kg, 기록으로 남기는 다이어트 로그">
+<meta name="theme-color" content="#F8F2E6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="쩡블log">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<script>
+  try{ if(sessionStorage.getItem('zzlog.unlocked')==='1') document.documentElement.className='unlocked-init'; }catch(e){}
+</script>
+<style>
+  :root{
+    --ivory:#F8F2E6;
+    --ivory-deep:#F0E8D9;
+    --card:#FFFFFF;
+    --line:#EDE6D8;
+    --ink:#2B2623;
+    --soft:#776C63;
+    --faint:#A69B8E;
+    --sage:#6F8F7C;
+    --sage-tint:#EAF1EC;
+    --butter:#E9BC55;
+    --blue:#6B84A8;
+    --blue-tint:#EBF0F6;
+    --plum:#8A7396;
+    --plum-tint:#F2ECF4;
+    --shadow:0 1px 2px rgba(43,38,35,.035), 0 6px 18px -12px rgba(43,38,35,.18);
+    --r:18px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:"Pretendard",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+    font-size:15px;line-height:1.5;letter-spacing:-0.012em;
+    -webkit-font-smoothing:antialiased;
+    min-height:100dvh;
+    overflow-x:hidden;
+    text-size-adjust:100%;
+    -webkit-text-size-adjust:100%;
+  }
+  button{font:inherit;color:inherit}
+  a{color:inherit}
+
+  /* ───────── 잠금 화면 ───────── */
+  .lock{
+    position:fixed;inset:0;z-index:60;
+    background:var(--ivory);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:calc(env(safe-area-inset-top) + 20px) 24px calc(env(safe-area-inset-bottom) + 20px);
+    transition:opacity .3s ease,visibility .3s ease;
+  }
+  .unlocked-init .lock{opacity:0;visibility:hidden;pointer-events:none}
+  .lock.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+  .lock-brand{font-size:27px;font-weight:800;letter-spacing:-0.045em;line-height:1}
+  .lock-brand span{color:var(--sage)}
+  .lock-sub{margin-top:9px;font-size:12px;color:var(--faint);letter-spacing:0.01em}
+  .dots{display:flex;gap:15px;margin:38px 0 4px;height:13px}
+  .dot{
+    width:11px;height:11px;border-radius:50%;
+    border:1.5px solid #CBBFAE;background:transparent;
+    transition:background .14s ease,border-color .14s ease,transform .14s ease;
+  }
+  .dot.on{background:var(--ink);border-color:var(--ink);transform:scale(1.06)}
+  .keypad{
+    display:grid;grid-template-columns:repeat(3,74px);gap:6px 16px;margin-top:24px;
+  }
+  .key{
+    width:74px;height:60px;border:0;background:transparent;border-radius:16px;
+    font-size:23px;font-weight:600;letter-spacing:0;color:var(--ink);
+    display:grid;place-items:center;cursor:pointer;
+    transition:background .12s ease,transform .08s ease;
+    touch-action:manipulation;
+  }
+  .key:active{background:rgba(43,38,35,.06);transform:scale(.97)}
+  .key.key-del{font-size:19px;color:var(--soft)}
+  .key.ghost{visibility:hidden;pointer-events:none}
+  .lock.shake .dots{animation:shake .34s ease}
+  @keyframes shake{
+    0%,100%{transform:translateX(0)}
+    20%{transform:translateX(-7px)}
+    40%{transform:translateX(6px)}
+    60%{transform:translateX(-4px)}
+    80%{transform:translateX(3px)}
+  }
+
+  /* ───────── 앱 ───────── */
+  .app{
+    max-width:520px;margin:0 auto;
+    padding:calc(env(safe-area-inset-top) + 22px) 16px calc(env(safe-area-inset-bottom) + 26px);
+  }
+  .app[hidden]{display:none}
+  @media (prefers-reduced-motion:no-preference){
+    .app{animation:rise .42s ease both}
+    @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  }
+
+  .head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .brand{font-size:28px;font-weight:800;letter-spacing:-0.05em;line-height:1.1;margin:0}
+  .brand span{color:var(--sage)}
+  .stamp{
+    margin-top:5px;font-size:10.5px;color:var(--faint);letter-spacing:0.02em;
+    white-space:nowrap;padding-top:4px;
+  }
+  .subline{margin-top:11px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .weight{font-size:14px;font-weight:700;letter-spacing:-0.02em;color:var(--ink)}
+  .weight i{font-style:normal;color:var(--faint);margin:0 2px;font-weight:500}
+  .chip{
+    display:inline-block;font-size:11px;font-weight:700;letter-spacing:-0.01em;
+    background:var(--sage-tint);color:#4F7259;padding:4px 9px;border-radius:8px;
+  }
+
+  /* KPI */
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+  .kpi{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:13px 14px 14px;box-shadow:var(--shadow);
+  }
+  .k-label{font-size:11px;font-weight:600;color:var(--soft);letter-spacing:-0.01em;display:flex;align-items:center;gap:5px;white-space:nowrap}
+  .k-label b{width:5px;height:5px;border-radius:50%;flex:none}
+  .k-value{font-size:23px;font-weight:800;letter-spacing:-0.045em;line-height:1.15;margin-top:7px}
+  .k-sub{font-size:10.5px;color:var(--faint);margin-top:3px;letter-spacing:0;white-space:nowrap}
+
+  /* Tabs */
+  .tabs{display:flex;gap:4px;background:#EEE5D5;padding:4px;border-radius:15px;margin-top:20px}
+  .tab{
+    flex:1;border:0;background:transparent;border-radius:11px;padding:9px 2px;
+    font-size:12.5px;font-weight:700;color:var(--soft);letter-spacing:-0.02em;
+    transition:background .18s ease,color .18s ease,box-shadow .18s ease;
+    cursor:pointer;touch-action:manipulation;
+  }
+  .tab[aria-selected="true"]{background:var(--ink);color:#FBF6EC;box-shadow:0 3px 8px -3px rgba(43,38,35,.45)}
+
+  .panel{padding-top:2px}
+  .panel[hidden]{display:none}
+  @media (prefers-reduced-motion:no-preference){
+    .panel{animation:fade .24s ease both}
+    @keyframes fade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+  }
+
+  .sec-title{display:flex;align-items:baseline;justify-content:space-between;margin:20px 3px 10px}
+  .sec-title h2{font-size:13.5px;font-weight:700;margin:0;letter-spacing:-0.03em}
+  .sec-title .count{font-size:11px;color:var(--faint);letter-spacing:0}
+
+  /* 알림 배너 */
+  .banner{
+    display:flex;gap:9px;align-items:flex-start;
+    background:#FFF7E6;border:1px solid #F0E1BE;border-radius:14px;
+    padding:11px 13px;font-size:12px;line-height:1.45;color:#6D5930;margin-top:16px;
+  }
+  .banner b{font-weight:800}
+  .banner .pulse{
+    width:6px;height:6px;border-radius:50%;background:var(--butter);flex:none;margin-top:6px;
+    box-shadow:0 0 0 3px rgba(233,188,85,.25);
+  }
+
+  /* 달력 */
+  .cal{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 11px 9px;box-shadow:var(--shadow);margin-top:10px}
+  .cal-top{display:flex;align-items:center;justify-content:space-between;padding:0 4px 9px}
+  .cal-top .m{font-size:13px;font-weight:700;letter-spacing:-0.03em}
+  .legend{display:flex;gap:9px;font-size:9.5px;color:var(--faint);font-weight:600}
+  .legend span{display:inline-flex;align-items:center;gap:3px}
+  .ld{width:5px;height:5px;border-radius:50%;display:inline-block}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:1px}
+  .dow{text-align:center;font-size:9.5px;font-weight:700;color:var(--faint);padding:2px 0 6px;letter-spacing:0}
+  .dow:first-child{color:#BD8574}
+  .day{
+    position:relative;height:44px;border-radius:11px;
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+    padding-top:5px;font-size:11.5px;font-weight:600;color:var(--soft);
+    letter-spacing:0;border:0;background:transparent;
+    transition:background .15s ease,color .15s ease;
+  }
+  .day.out{color:#D3C8B8}
+  .day.sun{color:#B87964}
+  .day.today{color:var(--ink);font-weight:800}
+  .day.today::after{
+    content:"";position:absolute;bottom:4px;left:50%;transform:translateX(-50%);
+    width:3px;height:3px;border-radius:50%;background:var(--ink);
+  }
+  .day.has{cursor:pointer;background:#FCF8F0}
+  .day.has:active{background:#F5EDDF}
+  .day.sel{background:var(--ink);color:#FBF6EC}
+  .day.sel.has{background:var(--ink)}
+  .day.sel::after{background:transparent}
+  .day .ev{display:flex;gap:2.5px;margin-top:3px;height:5px;align-items:center}
+  .day .ev i{width:4px;height:4px;border-radius:50%;display:block}
+
+  /* 체험단 목록 */
+  .item{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:12px 14px 13px;margin-bottom:9px;
+    transition:opacity .18s ease,border-color .18s ease,box-shadow .18s ease;
+  }
+  .item.dim{opacity:.42}
+  .item.hot{border-color:#DCCDBA;box-shadow:0 3px 12px -8px rgba(43,38,35,.5)}
+  .row{display:flex;align-items:center;gap:6px}
+  .badge{font-size:10px;font-weight:800;padding:3.5px 7px;border-radius:7px;letter-spacing:-0.01em}
+  .badge.revu{background:var(--sage-tint);color:#4E7059}
+  .badge.note{background:var(--blue-tint);color:#4C6383}
+  .badge.queen{background:var(--plum-tint);color:#6C5878}
+  .dday{
+    margin-left:auto;font-size:10.5px;font-weight:800;letter-spacing:0;
+    background:var(--ivory-deep);color:var(--ink);padding:3.5px 8px;border-radius:7px;
+  }
+  .dday.soon{background:#FBEDE1;color:#A65F38}
+  .dday.past{background:#F2EEE7;color:var(--faint)}
+  .item h3{margin:8px 0 0;font-size:14px;font-weight:700;letter-spacing:-0.03em;line-height:1.35}
+  .item .meta{margin:4px 0 0;font-size:11.5px;color:var(--soft);line-height:1.45;letter-spacing:-0.01em}
+  .item .meta em{font-style:normal;color:var(--faint)}
+  .list-note{display:flex;align-items:center;justify-content:space-between;margin:14px 3px 9px;font-size:11.5px;color:var(--soft)}
+  .list-note button{
+    border:0;background:var(--sage-tint);color:#4F7259;font-size:11px;font-weight:700;
+    padding:5px 9px;border-radius:8px;cursor:pointer;letter-spacing:-0.01em;
+  }
+
+  /* 채널 */
+  .chan{
+    display:flex;align-items:center;gap:12px;text-decoration:none;
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:12px 14px;margin-bottom:9px;box-shadow:var(--shadow);
+    transition:transform .12s ease,border-color .12s ease;
+  }
+  .chan:active{transform:scale(.99);border-color:#DCCDBA}
+  .ico{
+    width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;
+    background:var(--ivory-deep);font-size:12px;font-weight:800;letter-spacing:-0.02em;color:#6B5F54;
+  }
+  .ico.g{background:var(--sage-tint);color:#4C6E57}
+  .ico.b{background:var(--blue-tint);color:#4C6383}
+  .ico.p{background:var(--plum-tint);color:#6C5878}
+  .ico.y{background:#FBF0D8;color:#8A6C25}
+  .chan .t{font-size:13.5px;font-weight:700;letter-spacing:-0.025em}
+  .chan .h{font-size:11px;color:var(--faint);margin-top:2px;letter-spacing:0}
+  .go{margin-left:auto;font-size:15px;color:#C4B8A7;font-weight:600}
+
+  /* 마라톤 */
+  .hero{
+    background:var(--ink);color:#FBF6EC;border-radius:20px;padding:18px 18px 17px;
+    box-shadow:0 10px 24px -18px rgba(43,38,35,.9);margin-top:16px;
+  }
+  .hero .tag{font-size:9.5px;font-weight:800;letter-spacing:.14em;color:#A9C3B1}
+  .hero h3{margin:9px 0 0;font-size:16.5px;font-weight:800;letter-spacing:-0.035em;line-height:1.32}
+  .hero .when{margin-top:6px;font-size:11.5px;color:#BDB0A4;letter-spacing:0}
+  .hero .big{
+    margin-top:14px;font-size:34px;font-weight:800;letter-spacing:-0.05em;line-height:1;
+    display:flex;align-items:flex-end;gap:8px;
+  }
+  .hero .big span{font-size:11.5px;font-weight:600;color:#BDB0A4;letter-spacing:0;padding-bottom:5px}
+
+  .trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+  .cell{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 11px 12px}
+  .cell .l{font-size:10px;color:var(--faint);font-weight:600;white-space:nowrap}
+  .cell .v{font-size:14px;font-weight:800;margin-top:5px;letter-spacing:-0.035em;line-height:1.2}
+  .cell .v small{font-size:10.5px;font-weight:700;color:var(--soft)}
+
+  .weigh{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 15px 16px;margin-top:10px}
+  .weigh .top{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;color:var(--soft);font-weight:600}
+  .weigh .top b{font-size:15px;color:var(--ink);font-weight:800;letter-spacing:-0.03em}
+  .bar{height:8px;background:var(--ivory-deep);border-radius:99px;overflow:hidden;margin-top:11px}
+  .bar i{display:block;height:100%;width:32.4%;border-radius:99px;background:linear-gradient(90deg,#8FAF9B,#6F8F7C)}
+  .weigh .foot{display:flex;justify-content:space-between;font-size:10.5px;color:var(--faint);margin-top:7px}
+
+  .plain{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 15px;margin-top:10px}
+  .plain p{margin:0;font-size:12px;color:var(--soft);line-height:1.6;letter-spacing:-0.01em}
+  .plain p + p{margin-top:7px}
+  .plain b{color:var(--ink);font-weight:700}
+
+  /* 푸터 */
+  .foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .foot .note{font-size:10.5px;color:var(--faint);line-height:1.5}
+  .lockbtn{
+    border:1px solid var(--line);background:var(--card);color:var(--soft);
+    font-size:11.5px;font-weight:700;padding:8px 13px;border-radius:11px;cursor:pointer;
+    white-space:nowrap;
+  }
+  .lockbtn:active{background:var(--ivory-deep)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+
+<!-- 잠금 화면 -->
+<div class="lock" id="lock" role="dialog" aria-label="잠금 화면">
+  <div class="lock-brand">쩡블<span>log</span></div>
+  <div class="lock-sub">136kg → 92kg</div>
+  <div class="dots" id="dots" aria-hidden="true">
+    <i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i>
+  </div>
+  <div class="keypad" id="keypad" aria-label="숫자 키패드">
+    <button class="key" data-k="1">1</button>
+    <button class="key" data-k="2">2</button>
+    <button class="key" data-k="3">3</button>
+    <button class="key" data-k="4">4</button>
+    <button class="key" data-k="5">5</button>
+    <button class="key" data-k="6">6</button>
+    <button class="key" data-k="7">7</button>
+    <button class="key" data-k="8">8</button>
+    <button class="key" data-k="9">9</button>
+    <button class="key ghost" tabindex="-1" aria-hidden="true"></button>
+    <button class="key" data-k="0">0</button>
+    <button class="key key-del" data-k="del" aria-label="지우기">⌫</button>
+  </div>
+</div>
+
+<!-- 앱 -->
+<div class="app" id="app" hidden>
+  <header class="head">
+    <div>
+      <h1 class="brand">쩡블<span>log</span></h1>
+      <div class="subline">
+        <span class="weight">136kg<i>→</i>92kg</span>
+        <span class="chip">-44kg 감량 중</span>
+      </div>
+    </div>
+    <div class="stamp">2026.11.30<br>업데이트</div>
+  </header>
+
+  <section class="kpis" aria-label="요약">
+    <div class="kpi">
+      <div class="k-label"><b style="background:#6F8F7C"></b>체험단 진행</div>
+      <div class="k-value">7건</div>
+      <div class="k-sub">12월 마감</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label"><b style="background:#8A7396"></b>인스타 @136_dietlog</div>
+      <div class="k-value">311+</div>
+      <div class="k-sub">팔로워</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label"><b style="background:#6B84A8"></b>대형 댓글 유입</div>
+      <div class="k-value">매일 3회</div>
+      <div class="k-sub">09:00 · 17:30 · 21:00</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label"><b style="background:#E9BC55"></b>10km 마라톤</div>
+      <div class="k-value" id="kpi-race">D-97</div>
+      <div class="k-sub">2027.03.07 (일)</div>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="메뉴">
+    <button class="tab" role="tab" id="tab-camp" aria-controls="panel-camp" aria-selected="true">체험단</button>
+    <button class="tab" role="tab" id="tab-chan" aria-controls="panel-chan" aria-selected="false">채널</button>
+    <button class="tab" role="tab" id="tab-run" aria-controls="panel-run" aria-selected="false">마라톤</button>
+  </nav>
+
+  <!-- 체험단 -->
+  <section class="panel" id="panel-camp" role="tabpanel" aria-labelledby="tab-camp">
+    <div class="banner">
+      <span class="pulse"></span>
+      <div><b>오늘 11/30</b> · 카툰명가 부천역점 방문 — 평일 전용, <b>15시 전 입장</b></div>
+    </div>
+
+    <div class="sec-title">
+      <h2>12월 마감 달력</h2>
+      <span class="count">7건</span>
+    </div>
+
+    <div class="cal">
+      <div class="cal-top">
+        <span class="m">2026년 12월</span>
+        <span class="legend">
+          <span><i class="ld" style="background:#6F8F7C"></i>레뷰</span>
+          <span><i class="ld" style="background:#6B84A8"></i>리뷰노트</span>
+          <span><i class="ld" style="background:#8A7396"></i>디너의여왕</span>
+        </span>
+      </div>
+      <div class="cal-grid" id="cal-dow">
+        <div class="dow">일</div><div class="dow">월</div><div class="dow">화</div>
+        <div class="dow">수</div><div class="dow">목</div><div class="dow">금</div><div class="dow">토</div>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+    </div>
+
+    <div class="list-note">
+      <span id="list-caption">마감이 가까운 순</span>
+      <button id="clear-sel" hidden>전체 보기</button>
+    </div>
+    <div id="list"></div>
+  </section>
+
+  <!-- 채널 -->
+  <section class="panel" id="panel-chan" role="tabpanel" aria-labelledby="tab-chan" hidden>
+    <div class="sec-title">
+      <h2>운영 채널</h2>
+      <span class="count">5개</span>
+    </div>
+
+    <a class="chan" href="https://www.instagram.com/136_dietlog/" target="_blank" rel="noopener">
+      <span class="ico p">IG</span>
+      <span>
+        <span class="t">인스타그램 @136_dietlog</span>
+        <div class="h">실사 브이로그 · 정보성 릴스</div>
+      </span>
+      <span class="go">›</span>
+    </a>
+
+    <a class="chan" href="https://www.instagram.com/136_dieter.game/" target="_blank" rel="noopener">
+      <span class="ico g">툰</span>
+      <span>
+        <span class="t">인스타툰 @136_dieter.game</span>
+        <div class="h">뚱블 RPG 다이어트 툰 · EP09까지</div>
+      </span>
+      <span class="go">›</span>
+    </a>
+
+    <a class="chan" href="https://www.youtube.com/@dietlog_136" target="_blank" rel="noopener">
+      <span class="ico b">YT</span>
+      <span>
+        <span class="t">유튜브 @dietlog_136</span>
+        <div class="h">쇼츠 보관 · 리틀리 연결 완료</div>
+      </span>
+      <span class="go">›</span>
+    </a>
+
+    <a class="chan" href="https://litt.ly/136_dietlog" target="_blank" rel="noopener">
+      <span class="ico y">L</span>
+      <span>
+        <span class="t">리틀리 litt.ly/136_dietlog</span>
+        <div class="h">채널 링크 한 곳에</div>
+      </span>
+      <span class="go">›</span>
+    </a>
+
+    <a class="chan" href="https://blog.naver.com/ekwjd8662" target="_blank" rel="noopener">
+      <span class="ico g">B</span>
+      <span>
+        <span class="t">네이버 블로그 쩡블</span>
+        <div class="h">이웃 소통 · 임시저장</div>
+      </span>
+      <span class="go">›</span>
+    </a>
+
+    <div class="sec-title">
+      <h2>업로드 리듬</h2>
+      <span class="count">참고</span>
+    </div>
+    <div class="plain">
+      <p><b>릴스</b> 주 4회 · 화면은 항상 9:16 · 해시태그 5개</p>
+      <p><b>인스타툰</b> 하루 1편 · 0초부터 사건으로 시작</p>
+      <p><b>블로그</b> 유사문서 피해서 사이에 다른 글 1~2개</p>
+    </div>
+  </section>
+
+  <!-- 마라톤 -->
+  <section class="panel" id="panel-run" role="tabpanel" aria-labelledby="tab-run" hidden>
+    <div class="hero">
+      <div class="tag">GOAL RACE</div>
+      <h3>2027 부천국제<br>10km 로드레이스</h3>
+      <div class="when">2027.03.07 (일) · 10km</div>
+      <div class="big"><span id="race-big">D-97</span><span>2027.03.07까지</span></div>
+    </div>
+
+    <div class="trio">
+      <div class="cell">
+        <div class="l">목표 페이스</div>
+        <div class="v">7분 중반</div>
+      </div>
+      <div class="cell">
+        <div class="l">현재 체중</div>
+        <div class="v">92<small>~93kg</small></div>
+      </div>
+      <div class="cell">
+        <div class="l">누적 감량</div>
+        <div class="v">-44<small>kg</small></div>
+      </div>
+    </div>
+
+    <div class="weigh">
+      <div class="top"><span>시작</span><b>136kg</b><span>지금</span><b>92kg</b></div>
+      <div class="bar"><i></i></div>
+      <div class="foot"><span>-44kg · 32%</span><span>감량 진행 중</span></div>
+    </div>
+
+    <div class="plain">
+      <p><b>주 3회 러닝</b> · 15주 커리큘럼 기준으로 완주 먼저.</p>
+      <p>페이스는 7분 중반~8분 초반, 지금은 1km 8분 40초대 / 하루 3~4km.</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="note">쩡블log · 2026.11.30 기준<br>이 기기에서만 열리는 가벼운 잠금</div>
+    <button class="lockbtn" id="lock-now">잠그기</button>
+  </footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ── 잠금 ── */
+  var SALT = 'zzlog-136';
+  var PIN_HASH = '45653d3d';      // 4자리 PIN의 해시값
+  var LOCK_KEY = 'zzlog.unlocked';
+
+  var lock = document.getElementById('lock');
+  var app  = document.getElementById('app');
+  var dots = Array.prototype.slice.call(document.querySelectorAll('#dots .dot'));
+  var buf = '';
+
+  function hash(s){
+    var h = 0x811c9dc5;
+    for (var i = 0; i < s.length; i++){
+      h ^= s.charCodeAt(i);
+      h = (h * 0x01000193) >>> 0;
+    }
+    return ('0000000' + h.toString(16)).slice(-8);
+  }
+
+  function paint(){
+    dots.forEach(function(d, i){ d.classList.toggle('on', i < buf.length); });
+  }
+
+  function unlock(instant){
+    try { sessionStorage.setItem(LOCK_KEY, '1'); } catch(e){}
+    if (instant){ lock.style.transition = 'none'; }
+    lock.classList.add('is-hidden');
+    lock.setAttribute('aria-hidden', 'true');
+    app.hidden = false;
+  }
+
+  function lockNow(){
+    buf = ''; paint();
+    try { sessionStorage.removeItem(LOCK_KEY); } catch(e){}
+    app.hidden = true;
+    lock.style.transition = '';
+    lock.classList.remove('is-hidden');
+    lock.removeAttribute('aria-hidden');
+  }
+
+  function wrong(){
+    lock.classList.add('shake');
+    if (navigator.vibrate) { try { navigator.vibrate(35); } catch(e){} }
+    setTimeout(function(){ lock.classList.remove('shake'); }, 360);
+    buf = ''; paint();
+  }
+
+  document.getElementById('keypad').addEventListener('click', function(e){
+    var btn = e.target.closest('.key');
+    if (!btn) return;
+    var k = btn.getAttribute('data-k');
+    if (k === 'del'){ buf = buf.slice(0, -1); paint(); return; }
+    if (buf.length >= 4) return;
+    buf += k; paint();
+    if (buf.length === 4){
+      var entered = buf;
+      setTimeout(function(){
+        if (hash(SALT + entered) === PIN_HASH){
+          unlock(false);
+        } else {
+          wrong();
+        }
+      }, 110);
+    }
+  });
+
+  document.addEventListener('keydown', function(e){
+    if (app.hidden === false) return;
+    if (/^[0-9]$/.test(e.key)){
+      if (buf.length < 4){ buf += e.key; paint(); }
+      if (buf.length === 4){
+        var entered = buf;
+        setTimeout(function(){
+          if (hash(SALT + entered) === PIN_HASH) unlock(false); else wrong();
+        }, 110);
+      }
+    } else if (e.key === 'Backspace'){
+      buf = buf.slice(0, -1); paint();
+    }
+  });
+
+  document.getElementById('lock-now').addEventListener('click', lockNow);
+
+  if (document.documentElement.className === 'unlocked-init') unlock(true);
+
+  /* ── 데이터 ── */
+  var PLATFORM = {
+    revu:  { name: '레뷰', color: '#6F8F7C' },
+    note:  { name: '리뷰노트', color: '#6B84A8' },
+    queen: { name: '디너의여왕', color: '#8A7396' }
+  };
+
+  // 날짜는 마감일 기준
+  var ITEMS = [
+    { date: '2026-12-06', pf: 'note',  title: '카툰명가 부천역점',               meta: '11/30 방문 · 12/01 업로드 · 12/06 마감' },
+    { date: '2026-12-06', pf: 'revu',  title: '닥터미니쉬 불소스틱가글',          meta: '사진 15장+ · 동영상 · 1,000자+' },
+    { date: '2026-12-07', pf: 'revu',  title: '리프아르 매직 버블 클렌징 파우더',  meta: '사진 15장+ · 동영상 · 1,000자+' },
+    { date: '2026-12-08', pf: 'revu',  title: '잇타민 치과의사가 설계한 건강기능식품', meta: '12/01 오픈' },
+    { date: '2026-12-10', pf: 'revu',  title: '교동 단백국밥 2종',               meta: '12/02 출고 예정 · 사진 15장+ · 동영상 · 1,000자+' },
+    { date: '2026-12-10', pf: 'queen', title: '비타민마을 효소워터 보리차맛',      meta: '릴스 30~50초' },
+    { date: '2026-12-15', pf: 'queen', title: '헬스헬퍼 맥스컷 프로 크롬',         meta: '12/01~12/15 · ‘추성훈 다이어트’ 필수' }
+  ];
+
+  var TODAY = new Date();
+  TODAY.setHours(0,0,0,0);
+
+  function parseDate(s){
+    var p = s.split('-');
+    return new Date(+p[0], +p[1] - 1, +p[2]);
+  }
+  function dayDiff(s){
+    return Math.round((parseDate(s) - TODAY) / 86400000);
+  }
+  function ddayText(n){
+    if (n > 0) return 'D-' + n;
+    if (n === 0) return 'D-DAY';
+    return '마감';
+  }
+  function ddayClass(n){
+    if (n <= 0) return 'past';
+    if (n <= 7) return 'soon';
+    return '';
+  }
+  function md(s){
+    var d = parseDate(s);
+    return (d.getMonth() + 1) + '.' + ('0' + d.getDate()).slice(-2);
+  }
+
+  /* ── KPI: 마라톤 D-day ── */
+  (function(){
+    var race = '2027-03-07';
+    var n = dayDiff(race);
+    document.getElementById('kpi-race').textContent = ddayText(n);
+    document.getElementById('race-big').textContent = ddayText(n) === 'D-DAY' ? 'D-DAY' : (n > 0 ? 'D-' + n : 'RACE DAY');
+  })();
+
+  /* ── 달력 ── */
+  var evMap = {};
+  ITEMS.forEach(function(it){
+    (evMap[it.date] = evMap[it.date] || []).push(it.pf);
+  });
+
+  var selDate = null;
+  var grid = document.getElementById('cal-grid');
+
+  (function buildCal(){
+    var first = new Date(2026, 11, 1);
+    var start = new Date(2026, 11, 1 - first.getDay()); // 일요일 시작
+    var todayKey = TODAY.getFullYear() + '-' + ('0'+(TODAY.getMonth()+1)).slice(-2) + '-' + ('0'+TODAY.getDate()).slice(-2);
+
+    for (var i = 0; i < 35; i++){
+      var d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+      var key = d.getFullYear() + '-' + ('0'+(d.getMonth()+1)).slice(-2) + '-' + ('0'+d.getDate()).slice(-2);
+      var inMonth = d.getMonth() === 11;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'day' + (inMonth ? '' : ' out') + (d.getDay() === 0 ? ' sun' : '');
+      btn.setAttribute('data-date', key);
+      btn.innerHTML = '<span>' + d.getDate() + '</span>';
+
+      var evs = evMap[key];
+      if (evs && evs.length){
+        btn.classList.add('has');
+        var box = document.createElement('span');
+        box.className = 'ev';
+        evs.slice(0, 3).forEach(function(pf){
+          var dotEl = document.createElement('i');
+          dotEl.style.background = PLATFORM[pf].color;
+          box.appendChild(dotEl);
+        });
+        btn.appendChild(box);
+        btn.setAttribute('aria-label', md(key) + ' 마감 ' + evs.length + '건');
+      }
+      if (key === todayKey) btn.classList.add('today');
+      if (!inMonth) btn.disabled = true;
+
+      grid.appendChild(btn);
+    }
+  })();
+
+  /* ── 목록 ── */
+  var list = document.getElementById('list');
+  var caption = document.getElementById('list-caption');
+  var clearBtn = document.getElementById('clear-sel');
+
+  function render(){
+    var sorted = ITEMS.slice().sort(function(a, b){ return parseDate(a.date) - parseDate(b.date); });
+    list.innerHTML = '';
+
+    sorted.forEach(function(it){
+      var n = dayDiff(it.date);
+      var el = document.createElement('article');
+      el.className = 'item';
+      el.setAttribute('data-date', it.date);
+      if (selDate && it.date !== selDate) el.classList.add('dim');
+      if (selDate && it.date === selDate) el.classList.add('hot');
+      el.innerHTML =
+        '<div class="row">' +
+          '<span class="badge ' + it.pf + '">' + PLATFORM[it.pf].name + '</span>' +
+          '<span class="dday ' + ddayClass(n) + '">' + ddayText(n) + '</span>' +
+        '</div>' +
+        '<h3>' + it.title + '</h3>' +
+        '<p class="meta">' + md(it.date) + ' 마감 <em>·</em> ' + it.meta + '</p>';
+      list.appendChild(el);
+    });
+
+    if (selDate){
+      var cnt = ITEMS.filter(function(x){ return x.date === selDate; }).length;
+      caption.textContent = md(selDate) + ' 마감 ' + cnt + '건만 보는 중';
+      clearBtn.hidden = false;
+    } else {
+      caption.textContent = '마감이 가까운 순 · ' + ITEMS.length + '건';
+      clearBtn.hidden = true;
+    }
+  }
+
+  grid.addEventListener('click', function(e){
+    var cell = e.target.closest('.day.has');
+    if (!cell) return;
+    var key = cell.getAttribute('data-date');
+    selDate = (selDate === key) ? null : key;
+    Array.prototype.forEach.call(grid.querySelectorAll('.day'), function(c){
+      c.classList.toggle('sel', c.getAttribute('data-date') === selDate);
+    });
+    render();
+    if (selDate){
+      var first = list.querySelector('.item.hot');
+      if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+
+  clearBtn.addEventListener('click', function(){
+    selDate = null;
+    Array.prototype.forEach.call(grid.querySelectorAll('.day'), function(c){ c.classList.remove('sel'); });
+    render();
+  });
+
+  render();
+
+  /* ── 탭 ── */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+      ['camp', 'chan', 'run'].forEach(function(name){
+        document.getElementById('panel-' + name).hidden = ('tab-' + name) !== tab.id;
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  /* ── PWA ── */
+  if ('serviceWorker' in navigator){
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    });
+  }
+})();
+</script>
+</body>
+</html>
