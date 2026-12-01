@@ -360,7 +360,7 @@
 
   <section class="sec">
     <div class="sec-head"><h2>미리보기</h2><span id="prevSize">피드 4:5 · 1080×1350</span></div>
-    <div class="preview-wrap"><canvas id="preview" width="1080" height="1350"></canvas></div>
+    <div class="preview-wrap"><canvas id="preview" width="1080" height="1350" role="img" aria-label="식단일기 카드 미리보기"></canvas></div>
     <div class="prev-note"><span>사진은 카드 비율에 맞춰 자동 크롭돼요.</span><span>PNG 고화질 저장</span></div>
   </section>
 
@@ -1726,7 +1726,7 @@
     var recs = weightRecords(viewDate).slice(-5);
     var hasWeight = recs.length > 0;
     var chips = buildChips(d);
-    var isStory = H > W * 1.2;
+    var isStory = H > W * 1.5;
     var gap = Math.round((isStory ? 20 : 22) * S);
     var imgJobs = [];
 
