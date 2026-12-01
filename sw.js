@@ -1,5 +1,5 @@
 /* 쩡블log — 오프라인에서도 열리도록 앱 껍데기만 캐시 */
-const CACHE = 'zzlog-v1';
+const CACHE = 'zzlog-v2';
 const SHELL = [
   './',
   './index.html',
@@ -35,10 +35,10 @@ self.addEventListener('fetch', (event) => {
       fetch(req)
         .then((res) => {
           const copy = res.clone();
-          caches.open(CACHE).then((cache) => cache.put('./index.html', copy));
+          caches.open(CACHE).then((cache) => cache.put(req, copy)).catch(() => {});
           return res;
         })
-        .catch(() => caches.match('./index.html').then((hit) => hit || caches.match('./')))
+        .catch(() => caches.match(req).then((hit) => hit || caches.match('./index.html')))
     );
     return;
   }

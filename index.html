@@ -285,6 +285,19 @@
     white-space:nowrap;
   }
   .lockbtn:active{background:var(--ivory-deep)}
+  /* 식단일기 카드 바로가기 */
+  .quick{
+    display:flex;align-items:center;gap:10px;text-decoration:none;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:10px 12px;margin-top:10px;box-shadow:var(--shadow);
+    transition:transform .12s ease,border-color .12s ease;
+  }
+  .quick:active{transform:scale(.99);border-color:#DCCDBA}
+  .quick .qi{font-size:15px;line-height:1;flex:none}
+  .quick .qt{font-size:12.5px;font-weight:800;letter-spacing:-0.03em;white-space:nowrap}
+  .quick .qs{font-size:10.5px;color:var(--faint);letter-spacing:-0.01em;margin-left:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .quick .go{font-size:14px;color:#C4B8A7;font-weight:600;flex:none}
+
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
@@ -348,6 +361,13 @@
       <div class="k-sub">2027.03.07 (일)</div>
     </div>
   </section>
+
+  <a class="quick" href="meal/" aria-label="식단일기 카드 열기">
+    <span class="qi">🍚</span>
+    <span class="qt">식단일기 카드</span>
+    <span class="qs">오늘 식단으로 4:5 · 9:16 카드</span>
+    <span class="go">›</span>
+  </a>
 
   <nav class="tabs" role="tablist" aria-label="메뉴">
     <button class="tab" role="tab" id="tab-camp" aria-controls="panel-camp" aria-selected="true">체험단</button>
