@@ -1798,7 +1798,7 @@
         /* ───── 피드 4:5 ───── */
         var headH = Math.round(100 * S);
         var tileW = (contentW - gap * 2) / 3;
-        var snTile = nSn <= 2 ? Math.round(286 * S) : Math.round(236 * S);
+        var snTile = nSn <= 2 ? Math.round(286 * S) : Math.round(212 * S);
         var snCols = nSn <= 2 ? Math.max(nSn, 1) : 2;
         var snRows = nSn <= 2 ? 1 : 2;
         var snGap = Math.round(16 * S);
@@ -1815,9 +1815,10 @@
         };
 
         var guard = 0;
-        while(totalH() > avail && mealH > Math.round(280 * S) && guard++ < 200){ mealH -= Math.round(6 * S); }
-        while(totalH() > avail && nSn && snScale > 0.64 && guard++ < 400){ snScale -= 0.04; }
-        while(totalH() > avail && footerH > Math.round(120 * S) && guard++ < 600){ footerH -= Math.round(6 * S); }
+        while(totalH() > avail && nSn && snScale > 0.72 && guard++ < 400){ snScale -= 0.03; }
+        while(totalH() > avail && mealH > Math.round(320 * S) && guard++ < 200){ mealH -= Math.round(6 * S); }
+        while(totalH() > avail && footerH > Math.round(176 * S) && guard++ < 600){ footerH -= Math.round(6 * S); }
+        while(totalH() > avail && nSn && snScale > 0.54 && guard++ < 800){ snScale -= 0.03; }
         var maxMeal = Math.min(Math.round(tileW * 2.5), Math.round(860 * S));
         while(totalH() + Math.round(40 * S) < avail && mealH < maxMeal && guard++ < 900){ mealH += Math.round(4 * S); }
 
