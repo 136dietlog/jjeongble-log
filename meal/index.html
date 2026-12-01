@@ -1447,11 +1447,27 @@
       ctx.font = font(800, Math.round(o.w*0.05));
       ctx.fillStyle = T.sub;
       ctx.fillText(o.label, o.x + Math.round(o.w*0.075), o.y + Math.round(o.w*0.1));
-      // 빈 문구
-      ctx.textAlign = 'center';
-      ctx.font = font(700, Math.round(o.w*0.068));
-      ctx.fillStyle = T.sub;
-      ctx.fillText(fitText(ctx, emptyText(), o.w*0.8), o.x + o.w/2, o.y + o.h/2);
+      // 내용: 메뉴가 있으면 메뉴, 없으면 빈 칸 문구
+      var cx0 = o.x + o.w/2, cy0 = o.y + o.h/2;
+      if(o.menu){
+        ctx.textAlign = 'center';
+        ctx.font = font(800, Math.round(o.w*0.068));
+        ctx.fillStyle = T.ink;
+        var lines0 = wrapLines(ctx, o.menu, o.w*0.8, 3);
+        var lh0 = Math.round(o.w*0.088);
+        var startY = cy0 - (lines0.length-1)*lh0/2 - (o.feels ? Math.round(o.w*0.05) : 0);
+        lines0.forEach(function(ln, i){ ctx.fillText(ln, cx0, startY + i*lh0); });
+        if(o.feels){
+          ctx.font = font(600, Math.round(o.w*0.048));
+          ctx.fillStyle = T.sub;
+          ctx.fillText(fitText(ctx, o.feels, o.w*0.82), cx0, startY + lines0.length*lh0);
+        }
+      } else {
+        ctx.textAlign = 'center';
+        ctx.font = font(700, Math.round(o.w*0.068));
+        ctx.fillStyle = T.sub;
+        ctx.fillText(fitText(ctx, emptyText(), o.w*0.8), cx0, cy0);
+      }
     }
   }
 
@@ -1498,10 +1514,27 @@
       ctx.fillStyle = T.panel; ctx.fill();
       ctx.strokeStyle = T.line; ctx.lineWidth = Math.max(1, Math.round(2*S)); ctx.stroke();
       ctx.restore();
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.font = font(700, Math.round(o.w*0.085));
-      ctx.fillStyle = T.sub;
-      ctx.fillText(fitText(ctx, emptyText(), o.w*0.8), o.x + o.w/2, o.y + o.h/2);
+      ctx.textAlign = 'center';
+      if(o.menu){
+        var cy1 = o.y + o.h/2 - (o.feels ? Math.round(o.w*0.04) : 0);
+        ctx.textBaseline = 'middle';
+        ctx.font = font(800, Math.round(o.w*0.085));
+        ctx.fillStyle = T.ink;
+        var lines1 = wrapLines(ctx, o.menu, o.w*0.8, 2);
+        var lh1 = Math.round(o.w*0.105);
+        var sy1 = cy1 - (lines1.length-1)*lh1/2;
+        lines1.forEach(function(ln, i){ ctx.fillText(ln, o.x + o.w/2, sy1 + i*lh1); });
+        if(o.feels){
+          ctx.font = font(600, Math.round(o.w*0.062));
+          ctx.fillStyle = T.sub;
+          ctx.fillText(fitText(ctx, o.feels, o.w*0.82), o.x + o.w/2, sy1 + lines1.length*lh1);
+        }
+      } else {
+        ctx.textBaseline = 'middle';
+        ctx.font = font(700, Math.round(o.w*0.085));
+        ctx.fillStyle = T.sub;
+        ctx.fillText(fitText(ctx, emptyText(), o.w*0.8), o.x + o.w/2, o.y + o.h/2);
+      }
     }
   }
 
