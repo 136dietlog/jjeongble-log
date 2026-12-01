@@ -194,6 +194,13 @@
   .preview-wrap{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px;box-shadow:var(--shadow)}
   #preview{width:100%;height:auto;display:block;border-radius:12px;background:#F3EFE6}
   .prev-note{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;color:var(--faint);margin:9px 3px 0;letter-spacing:0}
+  .save-row{display:flex;gap:7px;margin-top:10px}
+  .save-mini{
+    flex:1;height:46px;border-radius:13px;background:var(--card);border:1px solid var(--line);
+    font-size:12px;font-weight:800;letter-spacing:-0.02em;color:var(--ink);box-shadow:var(--shadow);
+  }
+  .save-mini:active{background:var(--bg-deep)}
+  .save-hint{font-size:10.5px;color:var(--faint);text-align:center;margin:9px 0 0;letter-spacing:0}
   .foot-note{text-align:center;font-size:10.5px;color:var(--faint);line-height:1.7;margin:26px 0 0;letter-spacing:0}
   .foot-note b{color:var(--soft);font-weight:700}
 
@@ -362,6 +369,11 @@
     <div class="sec-head"><h2>미리보기</h2><span id="prevSize">피드 4:5 · 1080×1350</span></div>
     <div class="preview-wrap"><canvas id="preview" width="1080" height="1350" role="img" aria-label="식단일기 카드 미리보기"></canvas></div>
     <div class="prev-note"><span>사진은 카드 비율에 맞춰 자동 크롭돼요.</span><span>PNG 고화질 저장</span></div>
+    <div class="save-row">
+      <button class="save-mini" data-save="feed" id="saveFeed">피드 4:5 저장</button>
+      <button class="save-mini" data-save="story" id="saveStory">스토리 9:16 저장</button>
+    </div>
+    <p class="save-hint">저장 후 이미지를 길게 누르면 사진 앱에 저장할 수 있어요.</p>
   </section>
 
   <p class="foot-note"><b>무료 · 설치 없음 · 로그인 없음 · 광고 없음</b><br>기록은 이 기기 브라우저에만 저장돼요. (localStorage)</p>
@@ -1200,6 +1212,8 @@
   }
 
   document.getElementById('saveBtn').addEventListener('click', function(){ saveCard(ratio); });
+  document.getElementById('saveFeed').addEventListener('click', function(){ saveCard('feed'); });
+  document.getElementById('saveStory').addEventListener('click', function(){ saveCard('story'); });
   var saving = false;
   function saveCard(r){
     if(saving) return;
