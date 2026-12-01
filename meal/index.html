@@ -1193,7 +1193,10 @@
     drawCard(previewCanvas, RATIO[ratio].w, RATIO[ratio].h).then(function(){
       previewBusy = false;
       if(previewAgain){ previewAgain = false; renderPreview(); }
-    }).catch(function(){ previewBusy = false; });
+    }).catch(function(err){
+      previewBusy = false;
+      if(window.console) console.error('[mealcard] preview', err);
+    });
   }
 
   document.getElementById('saveBtn').addEventListener('click', function(){ saveCard(ratio); });
@@ -1221,7 +1224,8 @@
       var a = document.getElementById('resultDl');
       a.href = url; a.download = name;
       document.getElementById('resultModal').hidden = false;
-    }).catch(function(){
+    }).catch(function(err){
+      if(window.console) console.error('[mealcard] save', err);
       toast('카드를 만들지 못했어요. 사진을 확인해 주세요.');
     }).then(function(){
       saving = false;
@@ -1730,6 +1734,7 @@
     snacks.forEach(function(s){ if(s.photo) imgJobs.push(s.photo); });
 
     canvas.width = W; canvas.height = H;
+    var ctx = canvas.getContext('2d');
 
     return Promise.all(imgJobs.map(getImg)).then(function(images){
       var imgMap = {};
