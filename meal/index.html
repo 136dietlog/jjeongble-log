@@ -1508,7 +1508,7 @@
     opt = opt || {};
     var base = opt.base || 1;             // 폰트 스케일 기준(1080)
     if(!recs.length) return false;
-    var padTop = Math.round(34*base), padBottom = Math.round(32*base);
+    var padTop = Math.round((opt.compact ? 18 : 34)*base), padBottom = Math.round((opt.compact ? 26 : 32)*base);
     var plot = { x: rect.x, y: rect.y + padTop, w: rect.w, h: rect.h - padTop - padBottom };
     var vals = recs.map(function(r){ return r.v; });
     var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
@@ -1551,7 +1551,7 @@
       ctx.fillStyle = T.ink;
       ctx.textBaseline = 'alphabetic';
       var vt = (Math.round(r.v*100)/100).toString();
-      ctx.fillText(vt, x, y - Math.round(12*base));
+      if(!opt.compact || i === recs.length - 1) ctx.fillText(vt, x, y - Math.round(12*base));
 
       ctx.font = font(600, Math.round(14*base));
       ctx.fillStyle = T.sub;
@@ -1663,9 +1663,9 @@
       var chartW = p.w - Math.round(300*S) - Math.round(28*S);
       drawChart(ctx, {
         x: ix + Math.round(272*S),
-        y: p.y + Math.round(18*S),
+        y: p.y + Math.round(16*S),
         w: chartW,
-        h: Math.round(116*S)
+        h: Math.round(136*S)
       }, recs, T, { base: S, minRange: 0.8 });
     } else {
       ctx.font = font(700, Math.round(14*S)); ctx.fillStyle = T.sub;
@@ -1712,7 +1712,7 @@
 
       drawChart(ctx, {
         x: ix, y: o.y + o.h * 0.575, w: iw, h: o.h * 0.245
-      }, recs, T, { base: S * 0.82, minRange: 0.8, dotFill: T.panel });
+      }, recs, T, { base: S * 0.82, minRange: 0.8, dotFill: T.panel, compact: true });
     } else {
       ctx.font = font(700, Math.round(o.w * 0.058)); ctx.fillStyle = T.ink;
       ctx.fillText('체중 기록 없음', ix, o.y + o.h * 0.44);
@@ -1850,7 +1850,7 @@
         while(totalH2() + Math.round(30 * S) < avail && tileH < maxTile && g3++ < 400){ tileH += Math.round(5 * S); }
 
         var extra2 = Math.max(0, avail - totalH2());
-        var topInset2 = Math.min(extra2 / 2, Math.round(130 * S));
+        var topInset2 = Math.min(extra2 * 0.5, Math.round(160 * S));
         y = pad + topInset2;
 
         drawCardHeader(ctx, pad, y, contentW, S, T, d);
@@ -1877,6 +1877,7 @@
         y += tileH * 2 + gGap;
 
         if(nSn){
+          y += gap;
           ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
           var lsize2 = Math.round(15 * S), sp2 = Math.round(3 * S);
           ctx.font = font(800, lsize2);
