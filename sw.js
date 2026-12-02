@@ -1,5 +1,5 @@
 /* 쩡블log — 오프라인에서도 열리도록 앱 껍데기만 캐시 */
-const CACHE = 'zzlog-v2';
+const CACHE = 'zzlog-v3';
 const SHELL = [
   './',
   './index.html',

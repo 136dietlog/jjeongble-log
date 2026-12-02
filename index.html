@@ -336,18 +336,18 @@
         <span class="chip">-44kg 감량 중</span>
       </div>
     </div>
-    <div class="stamp">2026.11.30<br>업데이트</div>
+    <div class="stamp">2026.12.02<br>업데이트</div>
   </header>
 
   <section class="kpis" aria-label="요약">
     <div class="kpi">
       <div class="k-label"><b style="background:#6F8F7C"></b>체험단 진행</div>
-      <div class="k-value">7건</div>
+      <div class="k-value">11건</div>
       <div class="k-sub">12월 마감</div>
     </div>
     <div class="kpi">
       <div class="k-label"><b style="background:#8A7396"></b>인스타 @136_dietlog</div>
-      <div class="k-value">311+</div>
+      <div class="k-value">331</div>
       <div class="k-sub">팔로워</div>
     </div>
     <div class="kpi">
@@ -379,12 +379,12 @@
   <section class="panel" id="panel-camp" role="tabpanel" aria-labelledby="tab-camp">
     <div class="banner">
       <span class="pulse"></span>
-      <div><b>오늘 11/30</b> · 카툰명가 부천역점 방문 — 평일 전용, <b>15시 전 입장</b></div>
+      <div><b>12/02 정리 완료</b> · 배송형 취소 · 신규 3건 추가 · 다음 마감 <b>12/06 닥터미니쉬</b></div>
     </div>
 
     <div class="sec-title">
       <h2>12월 마감 달력</h2>
-      <span class="count">7건</span>
+      <span class="count">11건</span>
     </div>
 
     <div class="cal">
@@ -408,6 +408,15 @@
       <button id="clear-sel" hidden>전체 보기</button>
     </div>
     <div id="list"></div>
+
+    <div class="sec-title">
+      <h2>12.02 신청 정리 보고서</h2>
+      <span class="count">레뷰 · 디너의여왕</span>
+    </div>
+    <div class="plain">
+      <p><b>레뷰</b> · 22건 취소(배송형 12 · 지역 10) → 선정 <b>8건</b> 유지, 마감 잠긴 <b>21건</b>(경주 호텔 포함) 발표 대기</p>
+      <p><b>디너의여왕</b> · 배송형 30건 전량 취소 → 선정 <b>2건</b> · 지역방문 <b>5건</b> · 발표중 <b>25건</b>(기자단 2 포함) 유지</p>
+    </div>
   </section>
 
   <!-- 채널 -->
@@ -430,7 +439,7 @@
       <span class="ico g">툰</span>
       <span>
         <span class="t">인스타툰 @136_dieter.game</span>
-        <div class="h">뚱블 RPG 다이어트 툰 · EP09까지</div>
+        <div class="h">뚱블 RPG 다이어트 툰 · EP10까지</div>
       </span>
       <span class="go">›</span>
     </a>
@@ -510,7 +519,7 @@
   </section>
 
   <footer class="foot">
-    <div class="note">쩡블log · 2026.11.30 기준<br>이 기기에서만 열리는 가벼운 잠금</div>
+    <div class="note">쩡블log · 2026.12.02 기준<br>이 기기에서만 열리는 가벼운 잠금</div>
     <button class="lockbtn" id="lock-now">잠그기</button>
   </footer>
 </div>
@@ -614,13 +623,17 @@
 
   // 날짜는 마감일 기준
   var ITEMS = [
-    { date: '2026-12-06', pf: 'note',  title: '카툰명가 부천역점',               meta: '11/30 방문 · 12/01 업로드' },
-    { date: '2026-12-06', pf: 'revu',  title: '닥터미니쉬 불소스틱가글',          meta: '사진 15장+ · 동영상 · 1,000자+' },
-    { date: '2026-12-07', pf: 'revu',  title: '리프아르 매직 버블 클렌징 파우더',  meta: '사진 15장+ · 동영상 · 1,000자+' },
-    { date: '2026-12-08', pf: 'revu',  title: '잇타민 치과의사가 설계한 건강기능식품', meta: '12/01 오픈' },
-    { date: '2026-12-10', pf: 'revu',  title: '교동 단백국밥 2종',               meta: '12/02 출고 예정 · 사진 15장+ · 동영상 · 1,000자+' },
-    { date: '2026-12-10', pf: 'queen', title: '비타민마을 효소워터 보리차맛',      meta: '릴스 30~50초' },
-    { date: '2026-12-15', pf: 'queen', title: '헬스헬퍼 맥스컷 프로 크롬',         meta: '12/01~12/15 · ‘추성훈 다이어트’ 필수' }
+    { date: '2026-12-06', pf: 'note',  title: '카툰명가 부천역점',                    meta: '11/30 방문 · 12/01 등록 완료' },
+    { date: '2026-12-06', pf: 'revu',  title: '닥터미니쉬 매일사용하는 불소스틱가글', meta: '사진 15장+ · MP4 · 1,000자+' },
+    { date: '2026-12-07', pf: 'revu',  title: '리프아르 매직 버블 클렌징 파우더',     meta: '사진 15장+ · 동영상 · 1,000자+' },
+    { date: '2026-12-08', pf: 'revu',  title: '잇타민 치과의사가설계한건강기능식품',   meta: '배송지 등록 확인 필요' },
+    { date: '2026-12-09', pf: 'revu',  title: '제루크 Z폴드7 맥세이프 거치케이스',     meta: '12/02 신규 선정' },
+    { date: '2026-12-10', pf: 'revu',  title: '필로지 고체식초 캔디',                 meta: '12/02 신규 선정' },
+    { date: '2026-12-10', pf: 'revu',  title: '힐링쉴드 듀오/폴드/플립 내부액정필름', meta: '12/02 신규 선정' },
+    { date: '2026-12-10', pf: 'revu',  title: '교동식품 교동 단백국밥 2종',           meta: '12/02 출고 예정 · 사진 15장+ · 동영상 · 1,000자+' },
+    { date: '2026-12-10', pf: 'queen', title: '비타민마을 알파CD 효소워터 보리차맛',  meta: '릴스 30~50초' },
+    { date: '2026-12-14', pf: 'revu',  title: '[도서] 듣는다는것은함께하는것입니다',  meta: '도서 리뷰' },
+    { date: '2026-12-15', pf: 'queen', title: '헬스헬퍼 맥스컷 프로 크롬',            meta: '12/01~12/15 · ‘추성훈 다이어트’ 필수' }
   ];
 
   var TODAY = new Date();
