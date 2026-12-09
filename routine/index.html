@@ -128,6 +128,7 @@
   .tl .c em{font-style:normal;color:var(--muted);font-size:12px;display:block;margin-top:2px}
 
   @media (max-width:400px){
+    .chip{font-size:8.6px;letter-spacing:-0.03em}
     .tbl{font-size:12.4px}
     .tbl th,.tbl td{padding:9px 4px}
     .tbl td:first-child{padding-right:6px}
@@ -154,6 +155,7 @@
     appearance:none;border:1px solid #D5D0C6;background:#fff;color:var(--muted);
     font:inherit;font-size:9.4px;line-height:1;padding:9px 0;text-align:center;
     letter-spacing:-0.02em;transition:.12s;cursor:pointer;border-radius:0;
+    white-space:nowrap;overflow:hidden;
   }
   .chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
   .week .wk-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:10px;padding:10px 0 4px;font-size:11.5px;color:var(--muted)}
